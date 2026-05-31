@@ -1,0 +1,31 @@
+# fastMRI Knee — 4× Acceleration
+# Reference config for IEEE SPL paper experiments (Table I, column 4x)
+
+dataset:          fastmri
+data_root:        /data/fastmri
+anatomy:          knee
+image_size:       [320, 320]
+num_coils:        16
+mask_type:        random
+center_fraction:  0.08
+acceleration:     4.0
+
+k_neighbors:      8
+num_steps:        10
+lambda_dc:        1.0
+use_sensitivity_maps: true
+
+batch_size:       1
+epochs:           50
+lr:               1.0e-3
+weight_decay:     1.0e-4
+warmup_epochs:    5
+grad_clip:        1.0
+
+w_l2:             1.0
+w_ksp:            0.5
+w_ssim:           0.1
+
+num_workers:      4
+save_every:       5
+seed:             42

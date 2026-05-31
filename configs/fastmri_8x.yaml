@@ -1,0 +1,31 @@
+# fastMRI Knee — 8× Acceleration
+# Higher acceleration requires more Strang steps and smaller LR for stability.
+
+dataset:          fastmri
+data_root:        /data/fastmri
+anatomy:          knee
+image_size:       [320, 320]
+num_coils:        16
+mask_type:        random
+center_fraction:  0.08
+acceleration:     8.0
+
+k_neighbors:      8
+num_steps:        16              # more steps for harder problem
+lambda_dc:        1.0
+use_sensitivity_maps: true
+
+batch_size:       1
+epochs:           70              # more epochs for convergence at high R
+lr:               5.0e-4
+weight_decay:     1.0e-4
+warmup_epochs:    7
+grad_clip:        0.5             # tighter clipping for stability
+
+w_l2:             1.0
+w_ksp:            0.8             # higher k-space weight for high acceleration
+w_ssim:           0.2
+
+num_workers:      4
+save_every:       5
+seed:             42

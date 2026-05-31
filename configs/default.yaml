@@ -1,0 +1,39 @@
+# DQW-Net Default Configuration
+# Override any key from this file in dataset-specific configs.
+
+# ── Dataset ───────────────────────────────────────────────────────────────────
+dataset:          fastmri
+data_root:        /data/fastmri          # path to fastMRI data root
+anatomy:          knee                   # knee or brain (for fastMRI/M4Raw)
+image_size:       [320, 320]
+num_coils:        16
+mask_type:        random                 # random | uniform | equispaced
+center_fraction:  0.08                  # ACS fraction
+acceleration:     4.0
+
+# ── Model Architecture ────────────────────────────────────────────────────────
+k_neighbors:      8                     # k-NN graph connectivity
+num_steps:        10                    # Strang splitting steps S
+lambda_dc:        1.0                   # data consistency strength (1.0 = hard)
+use_sensitivity_maps: true              # use SENSE combination vs. RSS
+
+# ── Training ──────────────────────────────────────────────────────────────────
+batch_size:       1
+epochs:           50
+lr:               1.0e-3
+weight_decay:     1.0e-4
+warmup_epochs:    5
+grad_clip:        1.0                   # max gradient norm
+
+# ── Loss weights ──────────────────────────────────────────────────────────────
+w_l2:             1.0                   # image-domain L2 (primary, paper Eq.7)
+w_ksp:            0.5                   # k-space L2 auxiliary
+w_ssim:           0.1                   # SSIM perceptual loss
+
+# ── System ────────────────────────────────────────────────────────────────────
+num_workers:      4
+save_every:       5                     # save checkpoint every N epochs
+seed:             42
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+log_interval:     10                    # log every N batches

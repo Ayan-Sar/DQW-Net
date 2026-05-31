@@ -1,0 +1,61 @@
+# DQW-Net .gitignore
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+
+# ── Virtual environments ───────────────────────────────────────────────────────
+.env
+.venv
+env/
+venv/
+ENV/
+
+# ── PyTorch / Training artefacts ──────────────────────────────────────────────
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+runs/           # TensorBoard runs
+
+# ── Dataset files (large binary) ──────────────────────────────────────────────
+*.h5
+*.hdf5
+*.nii
+*.nii.gz
+*.dcm
+data/raw/
+data/preprocessed/
+
+# ── Results ───────────────────────────────────────────────────────────────────
+results/
+*.png
+assets/quantum_walk_evolution.gif   # auto-generated
+
+# ── Jupyter ───────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ── Editor / IDE ──────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── WandB ─────────────────────────────────────────────────────────────────────
+wandb/
+
+# ── Misc ─────────────────────────────────────────────────────────────────────
+*.log
+*.tmp
+.cache/

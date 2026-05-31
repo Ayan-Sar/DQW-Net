@@ -1,0 +1,29 @@
+# Calgary-Campinas — 10× Acceleration
+
+dataset:          calgary
+data_root:        /data/calgary-campinas
+image_size:       [218, 170]
+num_coils:        12
+mask_type:        random
+center_fraction:  0.04          # tighter ACS at 10x
+acceleration:     10.0
+
+k_neighbors:      8
+num_steps:        20            # more steps for very high acceleration
+lambda_dc:        1.0
+use_sensitivity_maps: true
+
+batch_size:       1
+epochs:           80
+lr:               3.0e-4
+weight_decay:     1.0e-4
+warmup_epochs:    8
+grad_clip:        0.5
+
+w_l2:             1.0
+w_ksp:            1.0
+w_ssim:           0.3
+
+num_workers:      4
+save_every:       5
+seed:             42
